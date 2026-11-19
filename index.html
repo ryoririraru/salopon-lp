@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>サロポン | 広告を"見たい"に変える新広告プラットフォーム</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="サロポン | 広告を&quot;見たい&quot;に変える新広告プラットフォーム">
+    <meta property="og:description" content="広告を見てサロンで使えるポイントを貯める。広告主にはクリック率約22%、サロンには顧客囲い込みと新収益を。">
+    <!-- <meta property="og:image" content="https://（公開URL）/ogp.png"> 1200x630のOGP画像を用意して有効化 -->
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- 計測：GA4の測定IDを取得したら下記を有効化（G-XXXXXXX を置換）
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
+    -->
     <meta name="description" content="ユーザーが自ら広告を見て、サロンで使えるポイントを貯める。広告主には驚異のクリック率22%を、サロンには顧客囲い込みと新収益を提供する、特許取得済の新広告プラットフォーム「サロポン」。">
     
     <!-- Google Fonts -->
@@ -404,6 +413,37 @@
             }
         }
 
+
+        /* --- エコシステム図 / LINEモック --- */
+        .eco-svg { width: 100%; max-width: 700px; height: auto; }
+        .phone { width: 260px; margin: 20px auto; border: 10px solid #1f2937; border-radius: 36px; background: #fff; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.15); text-align: left; }
+        .phone-head { background: #06c755; color: #fff; padding: 12px 16px; font-weight: 700; font-size: .95rem; }
+        .phone-body { padding: 14px; background: #eef3f8; min-height: 150px; font-size: .85rem; }
+        .bubble { background: #fff; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+        .point-badge { font-size: 1.4rem; font-weight: 900; color: var(--accent-color); }
+        .rich-menu { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+        .rich-menu div { background: var(--primary-color); color: #fff; text-align: center; padding: 14px 4px; font-size: .78rem; font-weight: 700; border: 1px solid rgba(255,255,255,.2); }
+        /* --- お問い合わせフォーム --- */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .contact-card { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 5px 25px rgba(0,0,0,0.08); scroll-margin-top: 20px; }
+        .contact-card h3 { margin-top: 0; }
+        .contact-card label { display: block; font-weight: 700; font-size: .9rem; margin: 14px 0 4px; }
+        .contact-card input, .contact-card select, .contact-card textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+        .contact-card button { margin-top: 20px; width: 100%; border: none; cursor: pointer; }
+        .req { color: #dc2626; font-size: .8rem; margin-left: 4px; }
+        .form-note { font-size: .8rem; color: #64748b; margin-top: 10px; }
+        .form-msg { margin-top: 12px; font-weight: 700; }
+        .slots { display: inline-block; background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: .9rem; }
+        /* --- スマホ追従CTA --- */
+        .sticky-cta { display: none; }
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,.15); }
+            .sticky-cta a { flex: 1; text-align: center; padding: 14px 4px; font-weight: 700; color: #fff; text-decoration: none; font-size: .9rem; }
+            .sticky-cta a:first-child { background: var(--accent-color); }
+            .sticky-cta a:last-child { background: var(--secondary-color); }
+            footer { padding-bottom: 80px; }
+        }
     </style>
 </head>
 <body>
@@ -463,7 +503,17 @@
                 
                 <!-- Win-Win-Winの図をここに挿入してください -->
                 <div class="solution-image">
-                    <img src="https://via.placeholder.com/700x400.png?text=Win-Win-Winエコシステムの図" alt="サロポンエコシステム図">
+                    <svg class="eco-svg" viewBox="0 0 700 400" role="img" aria-label="サロポンのWin-Win-Winエコシステム図：広告主が広告費を支払い、顧客は広告視聴でポイントを獲得、サロンでポイント利用、サロポンがポイント補填と広告収入を分配">
+                        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3b82f6"/></marker></defs>
+                        <g font-family="Noto Sans JP, sans-serif" text-anchor="middle">
+                            <circle cx="350" cy="200" r="62" fill="#0d2a57"/><text x="350" y="196" fill="#fff" font-size="22" font-weight="900">サロポン</text><text x="350" y="222" fill="#cbd5e1" font-size="12">運営：MIYOSHIYA</text>
+                            <rect x="40" y="40" width="190" height="80" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="135" y="75" font-size="20" font-weight="700" fill="#0d2a57">広告主</text><text x="135" y="100" font-size="12" fill="#334155">美容関心層に確実に届く</text>
+                            <rect x="470" y="40" width="190" height="80" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="565" y="75" font-size="20" font-weight="700" fill="#0d2a57">顧客（LINE）</text><text x="565" y="100" font-size="12" fill="#334155">広告を見てポイント獲得</text>
+                            <rect x="255" y="300" width="190" height="80" rx="12" fill="#fff" stroke="#f59e0b" stroke-width="3"/><text x="350" y="335" font-size="20" font-weight="700" fill="#0d2a57">加盟サロン</text><text x="350" y="360" font-size="12" fill="#334155">囲い込み＋広告収入</text>
+                            <g stroke="#3b82f6" stroke-width="2.5" fill="none" marker-end="url(#ar)"><path d="M180,122 L300,160"/><path d="M400,160 L515,122"/><path d="M560,122 Q560,300 450,335"/><path d="M350,262 L350,296"/></g>
+                            <g font-size="12" fill="#1d4ed8" font-weight="700"><text x="215" y="160">広告費</text><text x="485" y="160">広告配信</text><text x="610" y="250">ポイント利用・来店</text><text x="405" y="284">補填＋収益分配</text></g>
+                        </g>
+                    </svg>
                 </div>
 
                 <div class="solution-grid">
@@ -596,7 +646,15 @@
                 <h2 class="section-title">LINEで完結する、かんたん・便利な体験</h2>
                 <p class="section-subtitle">お客様は、使い慣れたLINEアプリから、いつでもどこでも広告を視聴してポイントを貯め、お店で簡単に利用できます。</p>
                  <!-- LINEリッチメニューの画像をここに挿入 -->
-                <img src="https://via.placeholder.com/800x450.png?text=LINEリッチメニュー画面の画像" alt="サロポン利用イメージ">
+                <div class="phone" aria-label="LINE上のサロポン利用イメージ（イメージ図）">
+                    <div class="phone-head">◯◯サロン（LINE公式）</div>
+                    <div class="phone-body">
+                        <div class="bubble">🎬 新しい広告が届きました！<br>30秒の動画を見て <b>ポイントGET</b></div>
+                        <div class="bubble">現在のポイント<br><span class="point-badge">1,250 pt</span><br><small>次回ご来店時にご利用いただけます</small></div>
+                    </div>
+                    <div class="rich-menu"><div>広告を見る</div><div>ポイント確認</div><div>予約する</div></div>
+                </div>
+                <p class="form-note">※画面はイメージです</p>
              </div>
         </section>
 
@@ -676,15 +734,109 @@
             </div>
         </section>
 
+        <!-- 14. お問い合わせフォーム -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">お問い合わせ・資料請求</h2>
+                <p class="section-subtitle">1分で完了。担当者より2営業日以内にご連絡します。</p>
+                <div class="contact-grid">
+                    <form class="contact-card lead-form" id="contact-advertiser" data-type="advertiser">
+                        <h3>広告出稿をご検討の企業様</h3>
+                        <p>媒体資料（ターゲティング・料金・実績）を無料でお送りします。</p>
+                        <label>会社名<span class="req">必須</span></label><input name="company" required>
+                        <label>ご担当者名<span class="req">必須</span></label><input name="name" required>
+                        <label>メールアドレス<span class="req">必須</span></label><input type="email" name="email" required>
+                        <label>電話番号</label><input type="tel" name="tel">
+                        <label>業種</label>
+                        <select name="industry"><option value="">選択してください</option><option>化粧品・美容メーカー</option><option>健康食品・サプリ</option><option>アパレル・ファッション</option><option>D2C・EC</option><option>不動産・保険・金融</option><option>自治体・地域事業者</option><option>その他</option></select>
+                        <label>ご検討時期</label>
+                        <select name="timing"><option value="">選択してください</option><option>すぐにでも</option><option>3ヶ月以内</option><option>半年以内</option><option>情報収集中</option></select>
+                        <label>ご相談内容</label><textarea name="message" rows="3"></textarea>
+                        <button type="submit" class="cta-button">無料で媒体資料を受け取る</button>
+                        <div class="form-msg" role="status"></div>
+                    </form>
+                    <form class="contact-card lead-form" id="contact-salon" data-type="salon">
+                        <h3>加盟をご検討のサロン様</h3>
+                        <p><span class="slots" id="slots-badge">先行協力サロン 100店舗限定・費用0円</span></p>
+                        <label>サロン名<span class="req">必須</span></label><input name="salon" required>
+                        <label>オーナー様・ご担当者名<span class="req">必須</span></label><input name="name" required>
+                        <label>電話番号<span class="req">必須</span></label><input type="tel" name="tel" required>
+                        <label>メールアドレス</label><input type="email" name="email">
+                        <label>所在地（都道府県・市区町村）</label><input name="area">
+                        <label>業態</label>
+                        <select name="category"><option value="">選択してください</option><option>ヘアサロン</option><option>ネイル</option><option>まつげ・アイブロウ</option><option>エステ</option><option>その他</option></select>
+                        <label>LINE公式アカウント</label>
+                        <select name="line"><option value="">選択してください</option><option>運用している</option><option>持っているが未活用</option><option>持っていない</option></select>
+                        <button type="submit" class="cta-button secondary">無料で加盟の相談をする</button>
+                        <p class="form-note">MIYOSHIYAとお取引のあるサロン様は、担当営業へのお声がけでもお申込みいただけます。</p>
+                        <div class="form-msg" role="status"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <!-- スマホ追従CTA -->
+    <nav class="sticky-cta" aria-label="お問い合わせ">
+        <a href="#contact-advertiser">広告主様 資料請求</a>
+        <a href="#contact-salon">サロン様 無料加盟</a>
+    </nav>
 
     <footer>
         <div class="container">
-            <p>&copy; 2023 Salopon. All Rights Reserved.</p>
+            <p>サロポン 運営：MIYOSHIYA</p>
+            <p>&copy; 2026 Salopon. All Rights Reserved.</p>
         </div>
     </footer>
 
     <script>
+        // ===== 設定（ここだけ編集） =====
+        // フォーム送信先：Formspree / Google Apps Script のWebアプリURL等（FormDataをPOST）
+        const FORM_ENDPOINT = '';
+        // 先行協力サロンの残り枠（実数を入れると表示。null なら非表示）
+        const SALON_SLOTS_REMAINING = null;
+
+        // --- 流入元（UTM）を記録して、どの施策から問い合わせが来たか計測 ---
+        (function () {
+            const params = new URLSearchParams(location.search);
+            const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ref'];
+            let saved = {};
+            try { saved = JSON.parse(sessionStorage.getItem('salopon_utm') || '{}'); } catch (e) {}
+            keys.forEach(k => { if (params.get(k)) saved[k] = params.get(k); });
+            try { sessionStorage.setItem('salopon_utm', JSON.stringify(saved)); } catch (e) {}
+            window.SALOPON_UTM = saved;
+        })();
+
+        document.addEventListener('DOMContentLoaded', function () {
+            if (SALON_SLOTS_REMAINING !== null) {
+                document.getElementById('slots-badge').textContent =
+                    '先行協力サロン 残り' + SALON_SLOTS_REMAINING + '店舗・費用0円';
+            }
+            document.querySelectorAll('.lead-form').forEach(form => {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const msg = form.querySelector('.form-msg');
+                    const data = Object.fromEntries(new FormData(form).entries());
+                    Object.assign(data, window.SALOPON_UTM, { type: form.dataset.type, page: location.href, submitted_at: new Date().toISOString() });
+                    if (!FORM_ENDPOINT) {
+                        msg.textContent = '（送信先が未設定です：index.html の FORM_ENDPOINT を設定してください）';
+                        console.log('lead', data);
+                        return;
+                    }
+                    msg.textContent = '送信中…';
+                    try {
+                        await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
+                        msg.textContent = 'お問い合わせありがとうございます。2営業日以内にご連絡いたします。';
+                        form.reset();
+                        if (window.gtag) gtag('event', 'generate_lead', { lead_type: form.dataset.type });
+                    } catch (err) {
+                        msg.textContent = '送信に失敗しました。お手数ですが時間をおいて再度お試しください。';
+                    }
+                });
+            });
+        });
+
         // --- JavaScript for FAQ Accordion ---
         document.addEventListener('DOMContentLoaded', function() {
             const faqItems = document.querySelectorAll('.faq-item');
