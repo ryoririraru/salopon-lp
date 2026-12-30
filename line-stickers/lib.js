@@ -125,6 +125,27 @@ const speed = `<path d="M-150 -40H-104M-166 0H-112M-150 40H-90" stroke="#9fb4c4"
 const tufts = (c, ...d) => d.map(x => `<path d="${x}" fill="${c}" ${S}/>`).join('');
 const W0 = '#fff6e6';
 
+// ---- 小物（第2弾: 年始・冬） ----
+const flake = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#7fb7e6" stroke-width="4" stroke-linecap="round"><path d="M0 -13V13M-11 -6.500L11 6.500M-11 6.500L11 -6.500"/></g>`;
+const mikan = `<circle r="13" fill="#f59a2f" ${S} stroke-width="4"/><path d="M0 -13Q8 -24 17 -17Q10 -10 0 -13Z" fill="#5aa469" ${S} stroke-width="3"/>`;
+const kagami = `<ellipse cy="26" rx="38" ry="17" fill="#fff" ${S} stroke-width="4"/><ellipse cy="4" rx="27" ry="14" fill="#fff" ${S} stroke-width="4"/>${at(0,-20,0,1,mikan)}`;
+const flower2 = `<circle cy="26" r="9" fill="#d9566b" ${S} stroke-width="3.500"/><circle cy="26" r="3" fill="#f7d13d"/>`;
+const pines = `<path d="M-20 8L-46 -14M-20 8L-48 0M-20 8L-38 -26M20 8L46 -14M20 8L48 0M20 8L38 -26" stroke="${L}" stroke-width="10" stroke-linecap="round"/><path d="M-20 8L-46 -14M-20 8L-48 0M-20 8L-38 -26M20 8L46 -14M20 8L48 0M20 8L38 -26" stroke="#3f8f5a" stroke-width="5" stroke-linecap="round"/>`;
+const kadomatsu = pines + [[-17,-42],[17,-34],[0,-64]].map(([x,y])=>`<path d="M${x-10} 20V${y+6}L${x+10} ${y-10}V20Z" fill="#7cc07a" ${S} stroke-width="4"/><ellipse cx="${x}" cy="${y+2}" rx="12.500" ry="7" transform="rotate(-39 ${x} ${y+2})" fill="#fbf0c4" ${S} stroke-width="3.500"/><path d="M${x-10} ${y+30}H${x+10}" stroke="${L}" stroke-width="3"/>`).join('') + `<path d="M-30 8H30V46H-30Z" fill="#e3c07c" ${S} stroke-width="4"/><path d="M-20 10V44M-10 10V44M0 10V44M10 10V44M20 10V44" stroke="#b98d4c" stroke-width="2.500"/><path d="M-30 26H30" stroke="${L}" stroke-width="13"/><path d="M-29 26H29" stroke="#fff" stroke-width="7"/>${flower2}`;
+const sensu = `<path d="M0 34L-46 -12Q0 -56 46 -12Z" fill="#fff" ${S} stroke-width="4"/><path d="M-33 -1Q0 -32 33 -1L46 -12Q0 -56 -46 -12Z" fill="#d9566b" ${S} stroke-width="4"/><path d="M0 34L-23 -29M0 34V-34M0 34L23 -29" ${S} stroke-width="2.500" opacity=".6"/><circle cy="32" r="5" fill="#f7b733" ${S} stroke-width="3"/>`;
+const lucky = `<path d="M-14 -34Q0 -52 14 -34" fill="none" ${S}/><path d="M-32 -34H32V38H-32Z" fill="#d9566b" ${S}/><circle cy="4" r="21" fill="#fff"/>${glyph('福',0,14,28,'#d9566b')}`;
+const horn = `<path d="M-14 -9L26 -30V30L-14 9Z" fill="#f7b733" ${S}/><rect x="-26" y="-10" width="14" height="20" rx="4" fill="#fff" ${S} stroke-width="4"/><path d="M38 -18L50 -26M40 0H56M38 18L50 26" stroke="#f2a03d" stroke-width="6" stroke-linecap="round"/>`;
+const flower = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<circle cx="0" cy="-10" r="8.500" transform="rotate(${a})" fill="${c}" ${S} stroke-width="3.500"/>`).join('')}<circle r="8" fill="${c}"/><circle r="5" fill="#f7d13d"/></g>`;
+const mist = `<path d="M-14 0q-9 -10 0 -20t0 -20M6 0q-9 -12 0 -24t0 -24M24 0q-9 -10 0 -20t0 -20" fill="none" stroke="#8fc9e6" stroke-width="7" stroke-linecap="round"/>`;
+const humid = at(-4,-34,0,.9,mist) + `<path d="M-14 -26H14Q32 -10 32 14V32Q32 38 26 38H-26Q-32 38 -32 32V14Q-32 -10 -14 -26Z" fill="#fff" ${S}/><path d="M-29 14H29V32H-29Z" fill="#a9dbee"/><circle cy="0" r="6" fill="#6fc3b4"/>`;
+const snowman = `<circle cy="32" r="31" fill="#fff" ${S}/><circle cy="-14" r="23" fill="#fff" ${S}/><path d="M-18 -34L-12 -60H16L20 -32Z" fill="#d9566b" ${S} stroke-width="4"/><circle cx="-8" cy="-17" r="3.500" fill="${L}"/><circle cx="9" cy="-17" r="3.500" fill="${L}"/><path d="M0 -11L16 -6L0 -4Z" fill="#f2a03d" ${S} stroke-width="2.500"/><circle cy="24" r="4" fill="${L}"/><circle cy="40" r="4" fill="${L}"/>`;
+const scarf = c => `<path d="M22 50L34 98L56 90L42 46Z" fill="${c}" ${S} stroke-width="4"/><path d="M-44 34Q0 58 44 34Q54 46 44 56Q0 78 -44 56Q-54 46 -44 34Z" fill="${c}" ${S} stroke-width="4"/><path d="M-22 46L-24 64M4 50V68M32 80L50 74" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+const train = `<rect x="-46" y="-44" width="92" height="84" rx="14" fill="#8fcfe0" ${S}/><rect x="-34" y="-30" width="68" height="32" rx="5" fill="#fff" ${S} stroke-width="4"/><path d="M0 -30V2" ${S} stroke-width="4"/><circle cx="-28" cy="20" r="6" fill="#f7d13d" ${S} stroke-width="3"/><circle cx="28" cy="20" r="6" fill="#f7d13d" ${S} stroke-width="3"/><path d="M-50 -40Q-44 -60 -24 -56Q0 -70 24 -56Q46 -60 50 -40Q32 -34 22 -42Q8 -34 -6 -42Q-24 -32 -50 -40Z" fill="#fff" ${S} stroke-width="4"/>`;
+const heater = `<rect x="-36" y="-34" width="72" height="66" rx="8" fill="#fff" ${S}/><rect x="-26" y="-22" width="52" height="38" rx="4" fill="#5b4a46"/><path d="M-22 -12H22M-22 -2H22M-22 8H22" stroke="#ff8a4c" stroke-width="6" stroke-linecap="round"/><path d="M-26 34V42M26 34V42" ${S} stroke-width="7"/>`;
+const kotatsu = `<path d="M-100 62H100L132 118Q0 130 -132 118Z" fill="#d9566b" ${S}/><path d="M-72 66L-92 119M-36 66L-46 122M0 66V124M36 66L46 122M72 66L92 119" stroke="#f3a9a9" stroke-width="7"/><rect x="-108" y="50" width="216" height="16" rx="6" fill="#c99463" ${S}/>`;
+const shiver = `<path d="M-100 -30l-10 12l10 12l-10 12l10 12M100 -30l10 12l-10 12l10 12l-10 12M-122 -16l-8 10l8 10l-8 10M122 -16l8 10l-8 10l8 10" fill="none" stroke="#7fb7e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const shuttle = [[-124,-60,1],[-104,10,.7],[118,-70,.8],[134,-14,1.1],[-142,-14,.8]].map(a=>flake(...a)).join('');
+
 // ---- 腕のポーズ ----
 const A = {
   outL:'M-34 56Q-58 72 -70 50', upL:'M-34 56Q-62 66 -76 38', upR:'M34 56Q62 66 76 38', hipR:'M34 56Q58 74 46 88', hipL:'M-34 56Q-58 74 -46 88',
@@ -143,4 +164,4 @@ const make = (lines, color, pose, o = {}) => {
 };
 
 
-module.exports = { RED, A, BLUE, GREEN, L, ORANGE, PINK, PURPLE, S, W, W0, aid, arm, at, board, body, bolt, bottle, box, broom, brush, cal, cat, clock, comb, confetti, crab, door, face, glyph, halo, heart, limb, make, memo, mirror, mug, onigiri, pencil, phone, photo, puffs, roller, scissors, sheep, shift, spark, speed, sun, svg, sweat, text, tube, tufts, umbrella, wig };
+module.exports = { RED, flake, mikan, kagami, pines, kadomatsu, sensu, lucky, horn, flower, mist, humid, snowman, scarf, train, heater, kotatsu, shiver, shuttle, A, BLUE, GREEN, L, ORANGE, PINK, PURPLE, S, W, W0, aid, arm, at, board, body, bolt, bottle, box, broom, brush, cal, cat, clock, comb, confetti, crab, door, face, glyph, halo, heart, limb, make, memo, mirror, mug, onigiri, pencil, phone, photo, puffs, roller, scissors, sheep, shift, spark, speed, sun, svg, sweat, text, tube, tufts, umbrella, wig };
