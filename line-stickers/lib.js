@@ -146,6 +146,22 @@ const kotatsu = `<path d="M-100 62H100L132 118Q0 130 -132 118Z" fill="#d9566b" $
 const shiver = `<path d="M-100 -30l-10 12l10 12l-10 12l10 12M100 -30l10 12l-10 12l10 12l-10 12M-122 -16l-8 10l8 10l-8 10M122 -16l8 10l-8 10l8 10" fill="none" stroke="#7fb7e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
 const shuttle = [[-124,-60,1],[-104,10,.7],[118,-70,.8],[134,-14,1.1],[-142,-14,.8]].map(a=>flake(...a)).join('');
 
+// ---- 小物（第3弾: アシスタント） ----
+const cert = `<rect x="-44" y="-32" width="88" height="64" rx="4" fill="#fffbe9" ${S}/><rect x="-36" y="-24" width="72" height="48" fill="none" stroke="#e0b64a" stroke-width="3"/>${glyph('合格',0,7,26,'#d9566b')}<path d="M-22 17H12" stroke="#cbbfb8" stroke-width="3" stroke-linecap="round"/>`;
+const hachimaki = `<path d="M50 -28L84 -44L78 -26L88 -10Z" fill="#fff" ${S} stroke-width="4"/><path d="M-52 -34Q0 -14 52 -34V-18Q0 2 -52 -18Z" fill="#fff" ${S} stroke-width="4"/><circle cy="-16" r="6.500" fill="#d9566b"/>`;
+const flame = `<path d="M0 -40Q6 -20 22 -8Q32 24 0 34Q-32 24 -22 -6Q-14 -10 -12 -20Q-2 -22 0 -40Z" fill="#f2803a" ${S} stroke-width="4"/><path d="M0 -6Q14 8 8 22Q0 30 -8 22Q-14 10 0 -6Z" fill="#f7d13d"/>`;
+const sign = (a, b) => `<path d="M0 20V74" stroke="${L}" stroke-width="13" stroke-linecap="round"/><path d="M0 20V74" stroke="#c99463" stroke-width="5" stroke-linecap="round"/><rect x="-42" y="-36" width="84" height="60" rx="6" fill="#fff" ${S}/>${glyph(a,0,-9,23,'#d9566b')}${glyph(b,0,16,21,'#d9566b')}`;
+const dryer = `<path d="M-2 10L4 50H22L20 8Z" fill="#f07ba0" ${S}/><path d="M-34 -18L-12 -22H16Q36 -20 36 -2Q36 16 16 18H-12L-34 14Z" fill="#f58fb0" ${S}/><path d="M-34 -20V16" ${S} stroke-width="8"/><circle cx="16" cy="-2" r="8" fill="#fff" ${S} stroke-width="3.500"/>`;
+const wind = `<path d="M0 -16Q-22 -26 -40 -14M2 0Q-24 -8 -50 2M0 16Q-20 10 -40 20" fill="none" stroke="#8fc9e6" stroke-width="6" stroke-linecap="round"/>`;
+const stopwatch = `<path d="M0 -34V-44M-9 -46H9M24 -26L31 -33" ${S} stroke-width="7"/><circle r="33" fill="#f7b733" ${S}/><circle r="23" fill="#fff" ${S} stroke-width="3.500"/><path d="M0 0V-15M0 0L10 5" fill="none" stroke="#d9566b" stroke-width="5" stroke-linecap="round"/>`;
+const wall = `<path d="M-36 -108H36V122H-36Z" fill="#e9d9c6" ${S}/><path d="M-36 -62H36M-36 -16H36M-36 30H36M-36 76H36M0 -108V-62M-16 -62V-16M14 -16V30M-10 30V76M12 76V122" stroke="#c9b299" stroke-width="4"/>`;
+const note = `<path d="M-34 -24H34V26H-34Z" fill="#fff" ${S} stroke-width="4"/><path d="M-34 -24H34V-10H-34Z" fill="#6fc3b4"/><path d="M-22 -30V-18M-8 -30V-18M8 -30V-18M22 -30V-18" ${S} stroke-width="4"/><path d="M-22 2H20M-22 13H6" stroke="#a99" stroke-width="4" stroke-linecap="round"/>`;
+const bouquet = `<path d="M-28 -2L0 54L28 -2Z" fill="#fff" ${S} stroke-width="4"/>${flower(-22,-14,1.1,'#f58fb0')}${flower(22,-14,1.1,'#f7b1c6')}${flower(0,-28,1.1,'#fff')}${flower(0,-2,1.1,'#d9566b')}<path d="M-10 30H10" stroke="#d9566b" stroke-width="8" stroke-linecap="round"/>`;
+const key = `<path d="M0 0V56M0 36H16M0 52H20" stroke="${L}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cy="-16" r="19" fill="none" stroke="${L}" stroke-width="20"/><path d="M0 0V56M0 36H16M0 52H20" stroke="#f7b733" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cy="-16" r="19" fill="none" stroke="#f7b733" stroke-width="11"/>`;
+const towels = ['#8fcfe0','#fff','#f7b1c6','#fff','#bfe3c6'].map((c, i) => `<rect x="${-42+(i%2)*3}" y="${32-i*19}" width="84" height="19" rx="9" fill="${c}" ${S} stroke-width="4"/>`).join('');
+const rods = [[-16,-26,-20,'#f7b733'],[8,-32,4,'#8fcfe0'],[24,-16,40,'#f58fb0'],[-26,-6,-60,'#8fcfe0']].map(([x,y,r,c]) => at(x,y,r,.62,roller(c))).join('');
+const night = `<rect x="-36" y="-36" width="72" height="72" rx="6" fill="#33456b" ${S}/><path d="M6 -22A17 17 0 1 0 22 6A14 14 0 0 1 6 -22Z" fill="#f7d13d"/><circle cx="-22" cy="-20" r="2.500" fill="#fff"/><circle cx="-18" cy="20" r="2.500" fill="#fff"/><path d="M0 -36V36M-36 0H36" ${S} stroke-width="4"/>`;
+
 // ---- 腕のポーズ ----
 const A = {
   outL:'M-34 56Q-58 72 -70 50', upL:'M-34 56Q-62 66 -76 38', upR:'M34 56Q62 66 76 38', hipR:'M34 56Q58 74 46 88', hipL:'M-34 56Q-58 74 -46 88',
@@ -164,4 +180,4 @@ const make = (lines, color, pose, o = {}) => {
 };
 
 
-module.exports = { RED, flake, mikan, kagami, pines, kadomatsu, sensu, lucky, horn, flower, mist, humid, snowman, scarf, train, heater, kotatsu, shiver, shuttle, A, BLUE, GREEN, L, ORANGE, PINK, PURPLE, S, W, W0, aid, arm, at, board, body, bolt, bottle, box, broom, brush, cal, cat, clock, comb, confetti, crab, door, face, glyph, halo, heart, limb, make, memo, mirror, mug, onigiri, pencil, phone, photo, puffs, roller, scissors, sheep, shift, spark, speed, sun, svg, sweat, text, tube, tufts, umbrella, wig };
+module.exports = { RED, cert, hachimaki, flame, sign, dryer, wind, stopwatch, wall, note, bouquet, key, towels, rods, night, flake, mikan, kagami, pines, kadomatsu, sensu, lucky, horn, flower, mist, humid, snowman, scarf, train, heater, kotatsu, shiver, shuttle, A, BLUE, GREEN, L, ORANGE, PINK, PURPLE, S, W, W0, aid, arm, at, board, body, bolt, bottle, box, broom, brush, cal, cat, clock, comb, confetti, crab, door, face, glyph, halo, heart, limb, make, memo, mirror, mug, onigiri, pencil, phone, photo, puffs, roller, scissors, sheep, shift, spark, speed, sun, svg, sweat, text, tube, tufts, umbrella, wig };
