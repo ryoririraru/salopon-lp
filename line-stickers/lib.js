@@ -54,11 +54,11 @@ const puffs = [[-50,-8,20],[-57,-32,22],[-42,-56,24],[-15,-69,25],[16,-69,25],[4
 const sheep = (o) => {
   const wool = o.wool || '#fff6e6', tips = o.tips;
   const ring = puffs.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${L}" stroke="${L}" stroke-width="${W*2}"/>`).join('');
-  const fill = puffs.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${wool}"/>`).join('');
+  const fill = puffs.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${(o.puffC && o.puffC[i]) || wool}"/>`).join('');
   const dye = 'M8 -110Q20 -84 6 -66Q-4 -48 14 -30L10 0H110V-110Z'; // 染まった範囲
   const dyed = g => tips ? `<clipPath id="dye"><path d="${dye}"/></clipPath><g clip-path="url(#dye)">${g.replaceAll(wool, tips)}</g>` : '';
-  const top = `${fill}<ellipse cx="0" cy="-34" rx="46" ry="34" fill="${wool}"/>`;
-  const bangs = `<path d="M-43 -29Q-34 -12 -19 -22Q-1 -10 17 -22Q34 -12 43 -29L36 -48H-36Z" fill="${wool}"/>`;
+  const top = `${fill}<ellipse cx="0" cy="-34" rx="46" ry="34" fill="${wool}"/>` + (o.paint ? `<clipPath id="hair">${puffs.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}"/>`).join('')}<ellipse cx="0" cy="-34" rx="46" ry="34"/></clipPath><g clip-path="url(#hair)">${o.paint}</g>` : '');
+  const bangs = `<path d="M-43 -29Q-34 -12 -19 -22Q-1 -10 17 -22Q34 -12 43 -29L36 -48H-36Z" fill="${o.bangsC || wool}"/>`;
   const curls = `<path d="M-60 -34q8 -10 14 0M-24 -76q9 -9 16 1M34 -62q9 -8 15 2M52 -24q7 -6 11 2" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round" opacity=".35"/>`;
   const ear = s => `<ellipse cx="${s*66}" cy="12" rx="20" ry="11" transform="rotate(${s*(o.droop||18)} ${s*66} 12)" fill="#f6d9c4" ${S}/>`;
   return `${o.behind||''}${body('#f6d9c4', '#fff', '#4d7c8a', o.legs)}<g transform="translate(0 ${o.headY||0}) rotate(${o.headRot||0})">${o.back||''}${ear(-1)}${ear(1)}${ring}${top}${dyed(top)}
@@ -162,6 +162,17 @@ const towels = ['#8fcfe0','#fff','#f7b1c6','#fff','#bfe3c6'].map((c, i) => `<rec
 const rods = [[-16,-26,-20,'#f7b733'],[8,-32,4,'#8fcfe0'],[24,-16,40,'#f58fb0'],[-26,-6,-60,'#8fcfe0']].map(([x,y,r,c]) => at(x,y,r,.62,roller(c))).join('');
 const night = `<rect x="-36" y="-36" width="72" height="72" rx="6" fill="#33456b" ${S}/><path d="M6 -22A17 17 0 1 0 22 6A14 14 0 0 1 6 -22Z" fill="#f7d13d"/><circle cx="-22" cy="-20" r="2.500" fill="#fff"/><circle cx="-18" cy="20" r="2.500" fill="#fff"/><path d="M0 -36V36M-36 0H36" ${S} stroke-width="4"/>`;
 
+// ---- 小物（第4弾: カラー） ----
+const bowl = c => `<path d="M-32 -18L-24 24Q-22 32 -14 32H14Q22 32 24 24L32 -18Z" fill="#f2a03d" ${S}/><path d="M-26 2H26" stroke="#fff" stroke-width="4" opacity=".7"/><ellipse cy="-18" rx="33" ry="12" fill="${c}" ${S} stroke-width="4"/><path d="M-12 -20Q-4 -28 4 -20T18 -20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
+const dyeBrush = c => brush.replace('#f07ba0', c);
+const foils = [[-40,-50,-28],[-14,-66,-8],[14,-66,8],[40,-50,28]].map(([x,y,r]) => at(x,y,r,1,`<rect x="-11" y="-20" width="22" height="42" rx="3" fill="#d5dde4" ${S} stroke-width="4"/><path d="M-11 -9H11M-4 0V14M4 -2V16" stroke="#9fb0bd" stroke-width="3"/>`)).join('');
+const timer = n => `<rect x="-34" y="-28" width="68" height="58" rx="12" fill="#f58fb0" ${S}/><rect x="-25" y="-19" width="50" height="27" rx="4" fill="#e9f5ec" ${S} stroke-width="3.500"/>${glyph(n,0,3,21,'#4a3530')}<circle cx="-12" cy="19" r="4.500" fill="#fff"/><circle cx="12" cy="19" r="4.500" fill="#fff"/>`;
+const chart = `<rect x="-36" y="-46" width="72" height="92" rx="6" fill="#fff" ${S}/>` + ['#f3dfb0','#c98a4b','#8a5236','#f58fb0','#d9566b','#a98bd6','#8fb6e0','#6fc3b4','#9aa5ad'].map((c,i)=>`<rect x="${-28+(i%3)*20}" y="${-36+Math.floor(i/3)*26}" width="16" height="21" rx="5" fill="${c}"/>`).join('');
+const arrow = c => `<path d="M0 -38L28 -4H12V36H-12V-4H-28Z" fill="${c}" ${S}/>`;
+const colorShampoo = bottle.replace('#8fcfe0', '#a98bd6') + `<circle cy="6" r="6" fill="#a98bd6"/>`;
+const again = `<path d="M26 -10A28 28 0 1 0 28 8" fill="none" stroke="${L}" stroke-width="17" stroke-linecap="round"/><path d="M26 -10A28 28 0 1 0 28 8" fill="none" stroke="#6fc3b4" stroke-width="8" stroke-linecap="round"/><path d="M12 -12H36V-36Z" fill="#6fc3b4" ${S} stroke-width="4"/>`;
+const splat = (x, y, s, c) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -12Q8 -14 10 -5Q18 -2 11 5Q12 14 2 11Q-6 17 -9 8Q-18 5 -11 -3Q-11 -13 0 -12Z" fill="${c}"/>`;
+
 // ---- 腕のポーズ ----
 const A = {
   outL:'M-34 56Q-58 72 -70 50', upL:'M-34 56Q-62 66 -76 38', upR:'M34 56Q62 66 76 38', hipR:'M34 56Q58 74 46 88', hipL:'M-34 56Q-58 74 -46 88',
@@ -180,4 +191,4 @@ const make = (lines, color, pose, o = {}) => {
 };
 
 
-module.exports = { RED, cert, hachimaki, flame, sign, dryer, wind, stopwatch, wall, note, bouquet, key, towels, rods, night, flake, mikan, kagami, pines, kadomatsu, sensu, lucky, horn, flower, mist, humid, snowman, scarf, train, heater, kotatsu, shiver, shuttle, A, BLUE, GREEN, L, ORANGE, PINK, PURPLE, S, W, W0, aid, arm, at, board, body, bolt, bottle, box, broom, brush, cal, cat, clock, comb, confetti, crab, door, face, glyph, halo, heart, limb, make, memo, mirror, mug, onigiri, pencil, phone, photo, puffs, roller, scissors, sheep, shift, spark, speed, sun, svg, sweat, text, tube, tufts, umbrella, wig };
+module.exports = { RED, bowl, dyeBrush, foils, timer, chart, arrow, colorShampoo, again, splat, cert, hachimaki, flame, sign, dryer, wind, stopwatch, wall, note, bouquet, key, towels, rods, night, flake, mikan, kagami, pines, kadomatsu, sensu, lucky, horn, flower, mist, humid, snowman, scarf, train, heater, kotatsu, shiver, shuttle, A, BLUE, GREEN, L, ORANGE, PINK, PURPLE, S, W, W0, aid, arm, at, board, body, bolt, bottle, box, broom, brush, cal, cat, clock, comb, confetti, crab, door, face, glyph, halo, heart, limb, make, memo, mirror, mug, onigiri, pencil, phone, photo, puffs, roller, scissors, sheep, shift, spark, speed, sun, svg, sweat, text, tube, tufts, umbrella, wig };
